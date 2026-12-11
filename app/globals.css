@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: linear-gradient(135deg, #f5f0ff 0%, #ede4ff 50%, #e0d4ff 100%);
+  min-height: 100vh;
+}
+
+.day-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.day-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -8px rgba(91, 44, 138, 0.3);
+}
