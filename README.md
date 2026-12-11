@@ -1,36 +1,67 @@
 # OOU 100-Level Cyber Security Timetable
 
-Beautiful, mobile-friendly website for the **Olabisi Onabanjo University (OOU)** 100-Level Cyber Security students' weekly timetable.
+Modern **Next.js 14** website for the Olabisi Onabanjo University (OOU) 100-Level Cyber Security students' weekly timetable.
 
-**Live site:** (will be available after Vercel deployment)
+**Features**
+- Beautiful purple-themed responsive UI matching the official flyer
+- Real PostgreSQL database (Prisma)
+- Secure admin panel with login
+- Full CRUD for days and classes — changes are instantly visible to the whole class
+- Deployed on Vercel
 
-## Features
+## Live Site
+https://oou-cys-timetable.vercel.app  
+(Admin: `/admin`)
 
-- Clean purple-themed design matching the official flyer
-- Responsive day cards for Monday – Friday
-- Shows course codes, times, virtual indicators, and locations (Computer Lab, Senate Chamber, etc.)
-- **Admin panel** to easily update the schedule
-- Changes can be saved in-browser or exported as JSON for permanent repo update
+## Tech Stack
+- Next.js 14 (App Router)
+- TypeScript
+- Tailwind CSS
+- Prisma + PostgreSQL
+- JWT cookie auth for admin
 
-## How to Update the Timetable (Admin)
+## Quick Setup (Local)
 
-1. Go to `/admin.html` (or click **Admin Panel** on the main page)
-2. Password: `ooucys2026`
-3. Edit any day, add/remove classes, change times, notes or locations
-4. Click **Save Changes** → updates appear for you on this browser immediately
-5. (Recommended for everyone) Click **Export JSON**, then replace the content of `data.js` in this repo with the new data and push. The site will update for all users after Vercel redeploys.
+1. Clone the repo
+2. Copy environment variables:
+   ```bash
+   cp .env.example .env
+   ```
+3. Create a free PostgreSQL database (recommended: [Neon](https://neon.tech) or Vercel Postgres)
+4. Put the connection string in `.env` as `DATABASE_URL`
+5. Install & push schema + seed:
+   ```bash
+   npm install
+   npx prisma db push
+   npx tsx prisma/seed.ts
+   ```
+6. Run:
+   ```bash
+   npm run dev
+   ```
 
-## Tech
-
-- Pure HTML + Tailwind CSS (CDN) + Vanilla JS
-- No build step required
-- Data lives in `data.js`
+Default admin credentials after seeding:
+- **Username:** `admin`
+- **Password:** `ooucys2026`
 
 ## Deploy on Vercel
 
-1. Import this repository in [Vercel](https://vercel.com/new)
-2. Framework Preset: **Other**
-3. Deploy. Done!
+1. The project is already linked to this GitHub repo.
+2. In the Vercel dashboard → Project → Settings → Environment Variables, add:
+   - `DATABASE_URL` → your Neon / Vercel Postgres connection string
+   - `JWT_SECRET` → any long random string
+3. Redeploy (or push a commit).
+4. After first deploy, run the seed once (you can use Vercel CLI or a one-time script):
+   ```bash
+   npx prisma db push
+   npx tsx prisma/seed.ts
+   ```
+   (Or connect to the DB with Prisma Studio / Neon SQL editor and insert the seed data.)
+
+## Admin Panel
+
+Go to `/admin` → login → edit any day/class → click **Save to Database**.  
+All students will immediately see the updated timetable.
 
 ---
 
