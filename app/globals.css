@@ -3,15 +3,27 @@
 @tailwind utilities;
 
 body {
-  background: linear-gradient(135deg, #f5f0ff 0%, #ede4ff 50%, #e0d4ff 100%);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(196, 181, 253, 0.24), transparent 34rem),
+    #faf9fc;
   min-height: 100vh;
 }
 
 .day-card {
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .day-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px -8px rgba(91, 44, 138, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -12px rgba(59, 26, 92, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-card {
+    transition: none;
+  }
+
+  .day-card:hover {
+    transform: none;
+  }
 }
