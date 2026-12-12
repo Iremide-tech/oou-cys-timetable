@@ -43,7 +43,6 @@ export default async function HomePage() {
               </div>
             </div>
             <div className="text-center md:text-right">
-              <p className="text-xl font-bold italic text-oou-yellow">Study Smart, Aim High!</p>
               <p className="text-sm opacity-90 mt-1">OOU CYS • Learn • Build • Secure</p>
             </div>
           </div>
@@ -122,13 +121,7 @@ export default async function HomePage() {
       {/* Footer */}
       <footer className="mt-12 bg-gradient-to-r from-oou-dark to-oou-purple text-white py-8">
         <div className="max-w-6xl mx-auto px-4 text-center">
-          <div className="flex justify-center items-center gap-2 mb-3">
-            <span className="text-2xl">🎓</span>
-            <p className="text-xl font-bold">ACR Funke Cares</p>
-            <span className="text-2xl">💜</span>
-          </div>
           <p className="text-sm opacity-90">Olabisi Onabanjo University • Cyber Security Department</p>
-          <p className="text-xs opacity-70 mt-2">Made with care for 100-Level CYS students</p>
         </div>
       </footer>
     </>
