@@ -2,10 +2,16 @@ import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 15; // seconds
 
 async function getTimetable() {
   try {
-    const days = await prisma.day.findMany({
+    // Fail fast if DB is sleeping or unreachable (common on Neon free tier)
+    const timeout = new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error('Database connection timeout')), 8000)
+    );
+
+    const query = prisma.day.findMany({
       include: {
         classes: {
           orderBy: { order: 'asc' },
@@ -13,6 +19,8 @@ async function getTimetable() {
       },
       orderBy: { order: 'asc' },
     });
+
+    const days = await Promise.race([query, timeout]);
     return days;
   } catch (error) {
     console.error('Failed to fetch timetable:', error);
@@ -60,7 +68,11 @@ export default async function HomePage() {
         {days.length === 0 ? (
           <div className="text-center py-16 bg-white/60 rounded-2xl">
             <p className="text-gray-600 text-lg">Timetable not loaded yet.</p>
-            <p className="text-sm text-gray-500 mt-2">Database may not be connected. Check the admin panel or seed the database.</p>
+            <p className="text-sm text-gray-500 mt-2">
+              Database may still be waking up (Neon free tier) or not seeded yet.
+              <br />
+              Wait 10–20 seconds and refresh, or check that you seeded the database.
+            </p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
