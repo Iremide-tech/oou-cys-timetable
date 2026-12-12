@@ -179,10 +179,6 @@ export default function AdminClient({
             </button>
           </form>
 
-          <p className="text-xs text-gray-400 mt-6 text-center">
-            Default: <code className="bg-gray-100 px-1 rounded">admin</code> / <code className="bg-gray-100 px-1 rounded">ooucys2026</code>
-          </p>
-
           <div className="mt-4 text-center">
             <Link href="/" className="text-sm text-oou-purple hover:underline">
               ← Back to Timetable
